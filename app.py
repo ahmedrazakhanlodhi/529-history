@@ -28,12 +28,13 @@ def eyebrow(num, span, note):
 
 
 def block(html):
-    st.markdown(f'<div class="wrap">{html}</div>', unsafe_allow_html=True)
+    st.markdown(T._flat(f'<div class="wrap">{html}</div>'), unsafe_allow_html=True)
 
 
 def section_intro(num, span, note, html):
-    st.markdown(f'<div class="wrap sec"><hr class="rule">'
-                f'{eyebrow(num, span, note)}{html}</div>', unsafe_allow_html=True)
+    st.markdown(T._flat(f'<div class="wrap sec"><hr class="rule">'
+                        f'{eyebrow(num, span, note)}{html}</div>'),
+                unsafe_allow_html=True)
 
 
 # ─────────────────────────────  HERO  ──────────────────────────────────────
@@ -46,7 +47,7 @@ st.markdown(
     unsafe_allow_html=True)
 
 # ── historical context (the plans predate the record) ──────────────────────
-st.markdown("""
+st.markdown(T._flat("""
 <div class="contextnote"><div class="wrap"><div class="inner">
   <div>
     <div class="k">Where the record begins</div>
@@ -66,7 +67,7 @@ st.markdown("""
     <b>2009</b> &nbsp;Reporting moves from state level to plan level.<br>
     <b>2025</b> &nbsp;The record stands at more than $600 billion.</p>
   </div>
-</div></div></div>""", unsafe_allow_html=True)
+</div></div></div>"""), unsafe_allow_html=True)
 
 # ─────────────────────────────  01 · THE ARC  ──────────────────────────────
 section_intro("01", "2001–2025 · 64 quarters", "The arc", """
@@ -239,7 +240,7 @@ with c1:
     state = st.selectbox("State", A.state_options(df),
                          index=A.state_options(df).index("Virginia"))
     card = A.state_card(df, state)
-    st.markdown(f"""
+    st.markdown(T._flat(f"""
       <div style="border-top:1px solid var(--line); margin-top:8px;">
         <div class="stat" style="border:0; padding-left:0;">
           <div class="v">{T.usd_short(card['aum'])}</div>
@@ -250,7 +251,7 @@ with c1:
         <div class="stat" style="border:0; padding-left:0;">
           <div class="v">{T.usd_short(card['avg'])}</div>
           <div class="k">Average balance</div></div>
-      </div>""", unsafe_allow_html=True)
+      </div>"""), unsafe_allow_html=True)
 with c2:
     st.plotly_chart(A.fig_state_aum(df, state), **PLOT)
     st.markdown('<p class="caption" style="padding-left:8px;">Total assets, '
@@ -321,7 +322,7 @@ block(f"""
 """)
 
 # ────────────────────  09 · HOW WE KNOW THIS  ──────────────────────────────
-st.markdown('<div class="band-ink section"><div class="wrap">' + eyebrow(
+st.markdown(T._flat('<div class="band-ink section"><div class="wrap">' + eyebrow(
     "09", "Provenance · every figure", "How we know this") + f"""
   <h2>The record, and its seams.</h2>
   <p class="lede">These figures come from data that states themselves submit and
@@ -344,6 +345,6 @@ st.markdown('<div class="band-ink section"><div class="wrap">' + eyebrow(
   is included in national totals but sits outside any single state.</p>
   <p class="mark" style="margin-top:48px;">THE&nbsp;<b>529</b>&nbsp;NETWORK
   &nbsp;·&nbsp; A DATA STORY &nbsp;·&nbsp; DRAFT FOR REVIEW</p>
-  </div></div>""", unsafe_allow_html=True)
+  </div></div>"""), unsafe_allow_html=True)
 
 st.markdown(T.footer_html(), unsafe_allow_html=True)

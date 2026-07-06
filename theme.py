@@ -12,20 +12,28 @@ import plotly.io as pio
 from brand import LOGO_URI
 
 
+def _flat(html):
+    """Collapse HTML to a single line with no leading indentation or blank lines.
+    Streamlit's markdown parser treats 4+ space indentation (which multi-line SVG
+    injection introduces) as a code block and dumps the HTML as literal text; a
+    flattened string renders correctly."""
+    return " ".join(line.strip() for line in html.splitlines() if line.strip())
+
+
 def masthead_html():
-    return f"""
+    return _flat(f"""
 <div class="masthead"><div class="wrap"><div class="inner">
   <img src="{LOGO_URI}" alt="The 529 Network">
   <span class="tag">Data Story · 2001–2025</span>
-</div></div></div>"""
+</div></div></div>""")
 
 
 def footer_html():
-    return f"""
+    return _flat(f"""
 <div class="footerbar"><div class="wrap"><div class="inner">
   <img src="{LOGO_URI}" alt="The 529 Network">
   <span class="tag">The National Voice for Education Savings Plans</span>
-</div></div></div>"""
+</div></div></div>""")
 
 # ---- Palette ---------------------------------------------------------------
 INK        = "#14251A"   # deep forest ink — body text
@@ -269,7 +277,7 @@ h1, h2, h3 {{ font-family:'{DISPLAY}', serif; font-weight:600; line-height:1.06;
 # ---- Hero (the signature element) ------------------------------------------
 def hero_html(spark_svg, end_label, sub):
     """The number is the *terminus* of its own 24-year line, not a static figure."""
-    return f"""
+    return _flat(f"""
 <div class="hero-outer">
   <div class="wrap">
     <div class="hero-eyebrow">THE&nbsp;529&nbsp;NETWORK &nbsp;·&nbsp; DATA&nbsp;STORY &nbsp;·&nbsp; 2001–2025</div>
@@ -303,7 +311,7 @@ def hero_html(spark_svg, end_label, sub):
 @media (max-width:720px){{ .hero-figure{{flex-direction:column; align-items:flex-start;}}
   .hero-figure svg{{width:100%; height:120px;}} }}
 </style>
-"""
+""")
 
 def spark_svg(points, w=760, h=180, shocks=None):
     """Hand-drawn growth line for the hero, with optional shock notches."""
